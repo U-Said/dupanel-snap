@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=DuPanel
+GenericName=File Manager
+GenericName[ru]=Файловый менеджер
+Comment=Dual-pane file manager
+Comment[ru]=Двухпанельный файловый менеджер
+Exec=dupanel
+Icon=${SNAP}/meta/gui/dupanel.png
+Terminal=false
+Categories=System;FileTools;FileManager;Utility;
+Keywords=file;manager;dual-pane;commander;ftp;sftp;archive;
+StartupWMClass=tj.dupanel
+StartupNotify=true

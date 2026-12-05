@@ -1,0 +1,107 @@
+# Repackages the prebuilt DuPanel Linux x64 tarball of release v3.19 (Linux) as a strict snap.
+# The release files are used unchanged; nothing is compiled here.
+#
+# Before each new Linux release, change three lines: version, source, source-checksum.
+# Take the checksum from: gh release view <tag> -R U-Said/DuPanel-releases --json assets
+# Linux builds are numbered 3.xx and have their own tag v3.xx. The same tarball is also
+# attached to the Android tag v2.xx (the GitHub "latest"), but use v3.xx: the About box of the
+# Linux build links the LGPL source archives of exactly that tag (lib/core/version.dart)
+# and those archives must stay published for 3 years after this snap revision is last offered.
+
+name: dupanel
+title: DuPanel
+base: core24
+version: '3.19'
+summary: Dual-pane file manager in the spirit of Total Commander
+description: |
+  DuPanel is a free dual-pane file manager in the spirit of Total Commander.
+
+  Two panels with drive buttons, a clickable path line, columns, natural sorting,
+  quick search by typing, a name filter and folder history. Total Commander keys
+  (F3 view, F4 edit, F5 copy, F6 move, F7 new folder, F8 delete, Alt+F7 search,
+  Ctrl+M multi-rename), all reassignable. Safe copy and move with a question for
+  every name conflict. ZIP archives open as folders; 7z, ISO and RAR (unpack only).
+  FTP, FTPS and SFTP connections. Built-in viewer for text, hex, images, audio,
+  video, PDF, Markdown and Office text, plus a text editor, folder compare and
+  sync, checksums and multi-rename. English and Russian interface; no ads, no
+  data collection.
+
+  Source code of the LGPL libraries in this snap (libmpv, FFmpeg and the bundled
+  Ubuntu sound libraries) is attached to every Linux release, see About in the
+  app or https://github.com/U-Said/DuPanel-releases/releases
+
+  This snap is strictly confined:
+  * Files and folders in your home folder are available. Hidden files and
+    folders (names starting with a dot, such as ~/.ssh) are not, so SFTP key
+    files kept there cannot be used; log in with a password instead.
+  * Outside home, folders such as /usr and /opt show the snap's own runtime,
+    not your system's files.
+  * USB drives and disks mounted under /media, /run/media and /mnt:
+    snap connect dupanel:removable-media
+  * Drive buttons (list of mounted disks): snap connect dupanel:mount-observe
+  * Opening a terminal and starting programs installed on the system are not
+    available inside the snap.
+  * Settings are kept in ~/snap/dupanel/current/.config/DuPanel/. Settings of
+    the tar.gz version (~/.config/DuPanel) are not imported automatically.
+
+# devel = the store refuses release to candidate/stable. Change to "stable" only
+# after the snap has been tested on a real Linux desktop (X11 and Wayland).
+grade: devel
+confinement: strict
+license: Proprietary
+# lzo: larger download, faster first start (recommended for desktop apps).
+compression: lzo
+icon: snap/gui/dupanel.png
+website: https://dupanel.dev
+contact: https://github.com/U-Said/DuPanel-releases/issues
+issues: https://github.com/U-Said/DuPanel-releases/issues
+
+platforms:
+  amd64:
+
+apps:
+  dupanel:
+    command: opt/dupanel/dupanel
+    common-id: tj.dupanel
+    # gnome extension: GTK 3 / GLib runtime (content snap gnome-46-2404), GPU (gpu-2404),
+    # desktop-launch command chain, plugs desktop, desktop-legacy, gsettings, opengl,
+    # wayland, x11. Desktop file and icon come from snap/gui/.
+    extensions: [gnome]
+    environment:
+      # DuPanel takes its home folder from $HOME (lib/core/platform_info.dart). In a strict
+      # snap $HOME is ~/snap/dupanel/<revision>, so "Home" and the first panel would open
+      # the snap's private folder. Point it at the real home folder instead.
+      HOME: $SNAP_REAL_HOME
+      # DuPanel keeps DuPanel.json in $XDG_CONFIG_HOME/DuPanel (lib/core/settings.dart).
+      # The home interface does not allow writing ~/.config, so keep settings in the
+      # snap's own data folder: ~/snap/dupanel/current/.config/DuPanel/DuPanel.json
+      XDG_CONFIG_HOME: $SNAP_USER_DATA/.config
+    plugs:
+      - home              # non-hidden files in the real home folder (auto-connected)
+      - removable-media   # /media, /run/media, /mnt (manual: snap connect)
+      - mount-observe     # /proc/mounts and df for the drive buttons (manual: snap connect)
+      - network           # FTP, FTPS, SFTP (auto-connected)
+      - audio-playback    # audio and video in the viewer (auto-connected)
+
+parts:
+  dupanel:
+    plugin: dump
+    source: https://github.com/U-Said/DuPanel-releases/releases/download/v3.19/DuPanel-Linux.tar.gz
+    source-type: tar
+    source-checksum: sha256/45ed4e19ccca67cc5d3ee861608c7958b64980db8704ef8985307d5ee1b83ae3
+    # craft-parts strips the single top folder "DuPanel/" when it unpacks the tarball.
+    # Keep the bundle intact in one folder: the binary finds lib/ via RUNPATH $ORIGIN/lib
+    # and reads its window icon from data/flutter_assets/assets/icon/icon.png.
+    organize:
+      '*': opt/dupanel/
+    stage:
+      # install.sh writes a ~/.local/share/applications entry; the snap has its own.
+      - -opt/dupanel/install.sh
+      - -opt/dupanel/README.txt
+
+lint:
+  ignore:
+    # libdartjni.so (package:jni, Android only) needs libjvm.so. It is never loaded on
+    # Linux; keep the file as shipped and silence the missing-library warning.
+    - library:
+        - opt/dupanel/lib/libdartjni.so

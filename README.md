@@ -1,0 +1,18 @@
+# DuPanel snap
+
+Build recipe for the DuPanel snap (Snap Store name `dupanel`).
+
+It repackages the official Linux x64 release file from
+[U-Said/DuPanel-releases](https://github.com/U-Said/DuPanel-releases) unchanged.
+Nothing is compiled here. The version and the SHA-256 of the release file are in
+[`snap/snapcraft.yaml`](snap/snapcraft.yaml).
+
+- App and downloads: https://dupanel.dev
+- Privacy Policy: https://dupanel.dev/privacy
+- Source code of the LGPL libraries in the app: attached to every Linux release
+  (`DuPanel-libmpv-linux-sources.tar`, `DuPanel-linux-system-libs-sources.tar`)
+- Bug reports: https://github.com/U-Said/DuPanel-releases/issues
+
+Status: not yet released in the Snap Store.
+
+To build it yourself, run `snapcraft` in this folder (Ubuntu with snapcraft and LXD).
