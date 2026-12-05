@@ -143,8 +143,19 @@ jobs:
           Xvfb :99 -screen 0 1280x800x24 -nolisten tcp &
           export DISPLAY=:99
           sleep 3
-          # A session bus is needed: NoteForce owns com.noteforce.app on it.
-          dbus-run-session -- bash -c '
+          # snap run must start inside a systemd user session: it moves itself into a
+          # transient scope through systemd --user on the session bus. A plain
+          # dbus-run-session has no systemd there, so snapd stops with "... is not a snap
+          # cgroup". Start the runner user's own systemd (linger) and use its session bus,
+          # which NoteForce also needs to own com.noteforce.app.
+          sudo apt-get install -y -qq dbus-user-session >/dev/null
+          sudo loginctl enable-linger "$(id -un)"
+          sudo systemctl start "user@$(id -u).service"
+          export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+          for i in $(seq 1 30); do [ -S "$XDG_RUNTIME_DIR/bus" ] && break; sleep 1; done
+          export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+          systemctl --user is-system-running || true
+          bash -c '
             snap run "$APP_SNAP" > app.log 2>&1 &
             pid=$!
             sleep 25
