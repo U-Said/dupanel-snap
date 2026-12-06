@@ -33,9 +33,12 @@ description: |
   app or https://github.com/U-Said/DuPanel-releases/releases
 
   This snap is strictly confined:
-  * Files and folders in your home folder are available. Hidden files and
-    folders (names starting with a dot, such as ~/.ssh) are not, so SFTP key
-    files kept there cannot be used; log in with a password instead.
+  * Files and folders in your home folder are available. On systems that
+    confine snaps with AppArmor (such as Ubuntu), hidden files and folders
+    (names starting with a dot, such as ~/.ssh) are not, so SFTP key files
+    kept there cannot be used; log in with a password instead.
+  * SMB network folders cannot be connected from inside the snap. Connect the
+    folder in your file manager first; it then appears among the drive buttons.
   * Outside home, folders such as /usr and /opt show the snap's own runtime,
     not your system's files.
   * USB drives and disks mounted under /media, /run/media and /mnt:
