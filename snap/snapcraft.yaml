@@ -26,6 +26,8 @@ description: |
   sync, checksums and multi-rename. English and Russian interface; no ads, no
   data collection.
 
+  Terms of Use: https://dupanel.dev/terms
+
   Source code of the LGPL libraries in this snap (libmpv, FFmpeg and the bundled
   Ubuntu sound libraries) is attached to every Linux release, see About in the
   app or https://github.com/U-Said/DuPanel-releases/releases
@@ -98,6 +100,16 @@ parts:
       # install.sh writes a ~/.local/share/applications entry; the snap has its own.
       - -opt/dupanel/install.sh
       - -opt/dupanel/README.txt
+
+  terms:
+    # Full English Terms of Use (same text as https://dupanel.dev/terms). Section 4 of the
+    # terms requires them to stay with the files, so they ship inside the snap.
+    plugin: dump
+    source: snap/local
+    organize:
+      TERMS.txt: opt/dupanel/TERMS.txt
+    stage:
+      - opt/dupanel/TERMS.txt
 
 lint:
   ignore:

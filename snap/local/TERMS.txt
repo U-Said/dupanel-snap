@@ -1,0 +1,246 @@
+Full text and Russian version: https://dupanel.dev/terms
+
+DUPANEL TERMS OF USE
+====================
+
+Last updated: 6 December 2026
+
+1. Who provides DuPanel
+-----------------------
+
+DuPanel is provided by an independent developer: U-Said, Dushanbe, Tajikistan
+("we", "us"). Contact, including security reports: support@dupanel.dev.
+
+DuPanel is a free dual-pane file manager for Windows, macOS, Linux, Android
+and iOS. It has no accounts and no paid features.
+
+2. About these terms
+--------------------
+
+These terms are the licence for DuPanel. They apply when you download, install
+or use DuPanel. If you do not agree with them, please do not install or use
+DuPanel.
+
+If you got DuPanel from an app store, that store's rules may also apply to
+you. Nothing in these terms limits the rights that a store's rules require us
+to give you. If you got DuPanel from the Microsoft Store, these terms apply
+instead of the Store's Standard Application License Terms.
+
+How DuPanel handles data is explained in our Privacy Policy:
+dupanel.dev/privacy.
+
+3. Your licence
+---------------
+
+We give you a free, non-exclusive, worldwide licence to install and use
+DuPanel on any number of devices, for personal and work purposes, including
+commercial use. DuPanel is licensed, not sold. We keep all rights we do not
+expressly give you. The source code of DuPanel itself is not published; for
+its open-source components, see section 5.
+
+You may not:
+
+- sell DuPanel or charge money for it;
+- distribute modified copies of DuPanel's own files;
+- remove or change copyright and licence notices;
+- use the name DuPanel or its icon so that a modified copy or another product
+  looks as if it comes from us;
+- use DuPanel to break the law or to harm other people or systems.
+
+Nothing in these terms limits rights you have by law.
+
+4. Passing DuPanel on
+---------------------
+
+You may pass unmodified official DuPanel files to others free of charge,
+including through software catalogues, app stores, Linux distributions and
+package managers (for example Snap, the AUR, Homebrew, Scoop, winget and
+Chocolatey), if these terms and all copyright and licence notices stay with
+them. If a catalogue or package manager does not repackage DuPanel but only
+downloads an official file, a link to dupanel.dev/terms in its listing is
+enough.
+
+If you pass DuPanel on, the licences of its open-source components (section 5)
+apply to you too. Next to the files you distribute, give a clear link to the
+source archives of the same release (the files ending in "-sources.tar" at
+github.com/U-Said/DuPanel-releases/releases).
+
+When you package DuPanel, you may put the unmodified files of an official
+release into the package and add only what the package format needs: for
+example a launch script, a desktop entry, metadata and a list of dependencies.
+You may leave out files that the package does not need, such as install.sh and
+README.txt, but never licence files, copyright notices or the "licenses"
+folder. DuPanel's own files must stay unchanged. Do not present your package
+as published by us.
+
+Official copies. Official copies of DuPanel come only from dupanel.dev,
+github.com/U-Said/DuPanel-releases and the app stores and package repositories
+where U-Said publishes DuPanel. Copies from other places may have been
+changed, and we are not responsible for them.
+
+5. Open-source components
+-------------------------
+
+DuPanel includes open-source components made by others, for example FFmpeg,
+mpv (libmpv), 7-Zip, PDFium and Flutter. They are licensed under their own
+licences. The licences and notices are shipped with DuPanel and listed in the
+app: Help → About → Open-source components (or press F1). These terms do not
+limit your rights under those licences.
+
+- DuPanel uses libraries from the FFmpeg project and mpv (libmpv) under the
+  GNU Lesser General Public License (LGPL): version 2.1 or later in the
+  Windows and Linux versions, and version 3.0 or later in the Android, macOS
+  and iOS versions. FFmpeg and mpv are not ours; they belong to their authors
+  (ffmpeg.org, mpv.io).
+- 7-Zip (in all versions except iOS) is used under the GNU LGPL version 2.1 or
+  later. Some of its parts are under BSD licences. Its RAR code comes with the
+  unRAR restriction: it may not be used to re-create the RAR compression
+  algorithm or to develop a RAR (WinRAR) compatible archiver.
+- The Linux version also includes system libraries under the GNU LGPL version
+  2.1 or later, for example the PulseAudio and ALSA libraries.
+- For your own use, you may modify your copy of DuPanel, including changing
+  the LGPL libraries in it or replacing them with your own builds, and you may
+  reverse engineer DuPanel as far as needed to debug such modifications.
+  Section 3 still does not allow you to distribute modified copies of
+  DuPanel's own files.
+- The source code of the LGPL components of each version is available from
+  that version's release at github.com/U-Said/DuPanel-releases/releases (the
+  files ending in "-sources.tar") and is linked in the app under Open-source
+  components. For the macOS and iOS versions, this archive contains the source
+  code of 7-Zip and the build scripts of libmpv, and names the exact source
+  archives of libmpv, FFmpeg and their libraries, with addresses and SHA-256
+  checksums. If any of these sources cannot be downloaded, write to
+  support@dupanel.dev and we will send it to you free of charge. We keep the
+  source code available for at least three years after we last distribute that
+  version.
+
+6. Microsoft components (Windows)
+---------------------------------
+
+The Windows versions of DuPanel include the Microsoft Visual C++ runtime
+libraries: the files concrt140.dll, msvcp140*.dll and vcruntime140*.dll that
+come with DuPanel. They are licensed by Microsoft Corporation, which keeps all
+rights in them. You may use them only as part of DuPanel. You may not
+distribute them separately from DuPanel, change them, work around any
+technical limitations in them, or reverse engineer, decompile or disassemble
+them, except where the law expressly allows it. The rights in section 5 do not
+extend to these files. You must comply with the export and sanctions laws that
+apply to them. Microsoft and its suppliers give no warranty for them and are
+not liable for them.
+
+7. Your files
+-------------
+
+DuPanel works directly with your files and with the servers you connect it to.
+Many of its operations can change or delete files irreversibly: deleting,
+overwriting, moving, renaming many files at once, extracting archives,
+synchronising folders, working with files on servers and installing APK files.
+Check what an operation will do before you confirm it, and keep backups of
+important data.
+
+We are not responsible for the servers and other programs you use with
+DuPanel.
+
+8. Donations
+------------
+
+DuPanel is free. You can support the developer with a voluntary donation via
+lava.top. A donation does not pay for DuPanel, does not unlock any features
+and does not create obligations for us. lava.top processes the payment under
+its own terms. Donations are not refunded, except where the law or lava.top's
+terms provide otherwise.
+
+9. Changes to DuPanel
+---------------------
+
+We may change DuPanel, release new versions or stop developing it at any time.
+Your licence for a copy you already have continues under the terms that apply
+to that version (section 16).
+
+10. NO WARRANTY
+---------------
+
+AS FAR AS THE LAW ALLOWS, DUPANEL IS PROVIDED "AS IS", WITHOUT ANY WARRANTY.
+WE DO NOT PROMISE THAT IT IS FREE OF ERRORS OR FITS YOUR PARTICULAR PURPOSE.
+If you are a consumer, you keep all your rights under the law.
+
+11. LIABILITY
+-------------
+
+WE ARE NOT LIABLE FOR LOSS THAT NEITHER YOU NOR WE COULD REASONABLY FORESEE
+WHEN YOU STARTED USING DUPANEL. IF YOU ARE NOT A CONSUMER, WE ARE ALSO NOT
+LIABLE, AS FAR AS THE LAW ALLOWS, FOR INDIRECT OR CONSEQUENTIAL LOSS OR FOR
+LOSS OF PROFIT.
+
+Nothing in these terms limits or excludes liability that cannot be limited or
+excluded by law, including:
+
+- liability for death or personal injury;
+- liability for intent or gross negligence;
+- liability for defective products, including under the laws implementing
+  Directive (EU) 2024/2853 for versions released from 9 December 2026, which
+  also covers the destruction or corruption of your data that you do not use
+  for professional purposes;
+- your rights as a consumer under the mandatory law of the country where you
+  live;
+- any other liability that the applicable law does not allow to be limited or
+  excluded.
+
+12. Patents
+-----------
+
+These terms give you no licence under patents of third parties, including
+patents on audio and video formats.
+
+13. Minors
+----------
+
+Where the law requires a parent's consent for a minor to download, buy or use
+an app, we do not enforce these terms against a minor unless the app store has
+confirmed that consent.
+
+14. Ending these terms
+----------------------
+
+You can stop using DuPanel at any time by uninstalling it. Your licence ends
+if you seriously break these terms. After the end, sections 10, 11 and 15
+still apply.
+
+15. Law and disputes
+--------------------
+
+These terms are governed by the law of the Republic of Tajikistan. If you are
+a consumer, you keep the protection of the mandatory rules of the law of the
+country where you live. In particular, if you are a consumer in the EU, this
+choice of law does not take away the mandatory protection that the law of your
+country gives you.
+
+If something goes wrong, please write to support@dupanel.dev first. We will
+try to solve it within 30 days. This is not required: you can go to court at
+any time.
+
+If you are a consumer in the EU, you can bring a claim in the courts of the
+country where you live or in the competent courts of the Republic of
+Tajikistan, and we can bring a claim against you only in the courts of the
+country where you live. Consumers in other countries can bring a claim in the
+courts of their country where their law allows it, or in the competent courts
+of the Republic of Tajikistan. If you are not a consumer, disputes go to the
+competent courts of the Republic of Tajikistan.
+
+16. Changes to these terms
+--------------------------
+
+We publish each new version of these terms on this page with a new date.
+Earlier versions stay available on this page. A new version applies to
+versions of DuPanel released after it is published, and we say so in the
+release notes of the first such version. For a version you already have, the
+terms that applied when that version was released continue to apply, unless
+you agree to the new ones. This first version of these terms also applies to
+all versions of DuPanel released before it was published.
+
+17. Trademarks
+--------------
+
+DuPanel and its icon belong to U-Said. Other names, such as Windows, macOS,
+Linux, Android and iOS, belong to their owners. Mentioning them does not mean
+any connection with them.

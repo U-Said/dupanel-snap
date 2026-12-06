@@ -8,6 +8,8 @@ Nothing is compiled here. The version and the SHA-256 of the release file are in
 [`snap/snapcraft.yaml`](snap/snapcraft.yaml).
 
 - App and downloads: https://dupanel.dev
+- Terms of Use: https://dupanel.dev/terms (the full English text ships in the snap
+  as `opt/dupanel/TERMS.txt`, from [`snap/local/TERMS.txt`](snap/local/TERMS.txt))
 - Privacy Policy: https://dupanel.dev/privacy
 - Source code of the LGPL libraries in the app: attached to every Linux release
   (`DuPanel-libmpv-linux-sources.tar`, `DuPanel-linux-system-libs-sources.tar`)
