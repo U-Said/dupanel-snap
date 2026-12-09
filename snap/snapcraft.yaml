@@ -12,14 +12,14 @@ name: dupanel
 title: DuPanel
 base: core24
 version: '3.19'
-summary: Dual-pane file manager in the spirit of Total Commander
+summary: Dual-pane file manager with familiar F3–F8 function keys
 description: |
-  DuPanel is a free dual-pane file manager in the spirit of Total Commander.
+  DuPanel is a free dual-pane (orthodox) file manager.
 
   Two panels with drive buttons, a clickable path line, columns, natural sorting,
-  quick search by typing, a name filter and folder history. Total Commander keys
-  (F3 view, F4 edit, F5 copy, F6 move, F7 new folder, F8 delete, Alt+F7 search,
-  Ctrl+M multi-rename), all reassignable. Safe copy and move with a question for
+  quick search by typing, a name filter and folder history. Familiar function
+  keys (F3 view, F4 edit, F5 copy, F6 move, F7 new folder, F8 delete, Alt+F7
+  search, Ctrl+M multi-rename), all reassignable. Safe copy and move with a question for
   every name conflict. ZIP archives open as folders; 7z, ISO and RAR (unpack only).
   FTP, FTPS and SFTP connections. Built-in viewer for text, hex, images, audio,
   video, PDF, Markdown and Office text, plus a text editor, folder compare and

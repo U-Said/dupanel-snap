@@ -15,6 +15,7 @@ Nothing is compiled here. The version and the SHA-256 of the release file are in
   (`DuPanel-libmpv-linux-sources.tar`, `DuPanel-linux-system-libs-sources.tar`)
 - Bug reports: https://github.com/U-Said/DuPanel-releases/issues
 
-Status: not yet released in the Snap Store.
+Status: in the Snap Store, channel beta (`snap install dupanel --beta`).
+Stable follows after a test on a real Linux desktop.
 
 To build it yourself, run `snapcraft` in this folder (Ubuntu with snapcraft and LXD).
