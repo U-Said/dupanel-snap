@@ -1,4 +1,4 @@
-# Repackages the prebuilt DuPanel Linux x64 tarball of release v3.23 (Linux) as a strict snap.
+# Repackages the prebuilt DuPanel Linux x64 tarball of release v3.24 (Linux) as a strict snap.
 # The release files are used unchanged; nothing is compiled here.
 #
 # Before each new Linux release, change three lines: version, source, source-checksum.
@@ -11,7 +11,7 @@
 name: dupanel
 title: DuPanel
 base: core24
-version: '3.23'
+version: '3.24'
 summary: Dual-pane file manager with familiar F3–F8 function keys
 description: |
   DuPanel is a free dual-pane (orthodox) file manager.
@@ -91,9 +91,9 @@ apps:
 parts:
   dupanel:
     plugin: dump
-    source: https://github.com/U-Said/DuPanel-releases/releases/download/v3.23/DuPanel-Linux.tar.gz
+    source: https://github.com/U-Said/DuPanel-releases/releases/download/v3.24/DuPanel-Linux.tar.gz
     source-type: tar
-    source-checksum: sha256/6ed016f84da1f2fed99a9732534741692b8e2591525b5c68653a98f1247071de
+    source-checksum: sha256/3b52fbee9d5a49a214290b66cc008027f8c74858c073f31332f3e60a2758ab45
     # craft-parts strips the single top folder "DuPanel/" when it unpacks the tarball.
     # Keep the bundle intact in one folder: the binary finds lib/ via RUNPATH $ORIGIN/lib
     # and reads its window icon from data/flutter_assets/assets/icon/icon.png.
